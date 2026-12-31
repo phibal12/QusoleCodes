@@ -41,22 +41,22 @@ flowchart TD
     classDef ids fill:#a277ff,stroke:#fff,color:#000,stroke-width:2px
     classDef final fill:#0f1115,stroke:#f0e68c,stroke-width:3px,color:#f0e68c
 
+    A["Macroscopic Qusole Dataset (M rows)\nImport: Orig C, κ, ρ"]:::macro --> B("QF-LCA Tri-Core Validator\nSubset Boundary N"):::core
+    B --> B2("QDF Tripartite ABE Operation\n|T⟩|A⟩|B⟩|E⟩: (|A⟩ ⊗ |B⟩) ⊕ |E⟩\nDecode Bell State & Check C × 2 ≤ 2.0"):::core
+    B2 --> C{"Thermodynamic\nGround State Evaluation"}:::core
 
-    A[Macroscopic QuSole Dataset\nImport: Orig C, κ, ρ]:::macro --> B(QF-LCA Tri-Core Validator\nSubset Boundary N):::core
-    
-    B --> C{Thermodynamic\nGround State Evaluation}:::core
-    
-    C -->|P ≥ 0.67 & Stability ≤ 2.05| D[Safe Ground State\nParameters Preserved]:::optimal
-    C -->|P < 0.67 or Stability > 2.05| E[Indeterminate State\nTrigger IDS Rerouting]:::indeterminate
-    
-    subgraph IDS [Intelligent Decision Simulator]
-        E --> F[1. Microscopic Recalibration\nρ_rec = 2N / 3_N-1]:::ids
-        F --> G[2. Ground State Stability\nκ_rec = √1.95 / ρ_rec]:::ids
-        G --> H[3. Probability Focusing\nShift D_rec for P ≥ 0.68]:::ids
+    C -->|"P ≥ 0.67 & Stability ≤ 2.05"| D["Safe Ground State\nParameters Preserved"]:::optimal
+    C -->|"P < 0.67 or Stability > 2.05"| E["Indeterminate State\nTrigger IDS Rerouting"]:::indeterminate
+
+    subgraph IDS ["Intelligent Decision Simulator (Proportional Rerouting)"]
+        E --> F["1. Microscopic Recalibration\nρ_rec = 2N / [3(N − 1)]"]:::ids
+        F --> G["2. Ground State Stability\nκ_rec = √(1.95 / ρ_rec)"]:::ids
+        G --> H["3. Probability Focusing\nShift d_rec for P ≥ 0.68"]:::ids
     end
-    
-    D --> I(((Final Validated\nDataset Report))):::final
-    H -->|Calculate S_rec and W_rec| I
+
+    D --> V("Decoupled Simulated AI Validator Layer\nPreset Profiles (η = 0.1), Bounded by L±"):::core
+    H -->|"Calculate S_rec and W_rec\nLabel: Stable (Optimal Reroute)"| V
+    V --> I((("Final Validated\nDataset Report (.csv)"))):::final
 ```
   
 ### Image Description: QF-LCA Tri-Core Validator Flowchart
